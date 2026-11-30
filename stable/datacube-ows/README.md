@@ -1,76 +1,29 @@
-# datacube-ows
+# Open Data Cube Web Map Server
 
-Datacube Web Map Service
+[Datacube OWS](https://github.com/opendatacube/datacube-ows), the Open Data Cube Web Map Server renders map tiles using data referenced from an Open Data Cube Database.
 
-Current chart version is `0.25.0`
+This chart installs a auto-scaling deployment of OWS on a Kubernetes cluster. It
+requires an initialised ODC Index accessible on a PostgreSQL server.
 
-Source code can be found [here](https://www.opendatacube.org/documentation)
+See [`values.yaml`](values.yaml) for configuration options available with this Helm Chart.
 
-## Values
+## Source Code
 
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| affinity | object | `{}` |  |
-| clusterInfo.envName | string | `"dev"` |  |
-| database.database | string | `"datacube"` |  |
-| database.existingSecret | string | `nil` |  |
-| database.host | string | `"localhost"` |  |
-| database.port | int | `5432` |  |
-| ingress.annotations | object | `{}` |  |
-| ingress.enabled | bool | `false` |  |
-| ingress.hosts[0] | string | `""` |  |
-| ingress.path | string | `"/"` |  |
-| ingress.redirect | bool | `false` |  |
-| maxReplicas | int | `2` |  |
-| minReplicas | int | `1` |  |
-| ows.annotations | object | `{}` |  |
-| ows.dockerArgs[0] | string | `"gunicorn"` |  |
-| ows.dockerArgs[1] | string | `"-b"` |  |
-| ows.dockerArgs[2] | string | `"0.0.0.0:8000"` |  |
-| ows.dockerArgs[3] | string | `"-w"` |  |
-| ows.dockerArgs[4] | string | `"4"` |  |
-| ows.dockerArgs[5] | string | `"--keep-alive"` |  |
-| ows.dockerArgs[6] | string | `"50"` |  |
-| ows.dockerArgs[7] | string | `"--timeout"` |  |
-| ows.dockerArgs[8] | string | `"120"` |  |
-| ows.dockerArgs[9] | string | `"datacube_ows.wsgi"` |  |
-| ows.enabled | bool | `true` |  |
-| ows.externalPort | int | `80` |  |
-| ows.hpa.autoscaling | bool | `true` |  |
-| ows.hpa.metrics | list | `[]` |  |
-| ows.image.pullPolicy | string | `"IfNotPresent"` |  |
-| ows.image.registry | string | `"ghcr.io"` |  |
-| ows.image.repository | string | `"opendatacube/ows"` |  |
-| ows.image.tag | string | `""` |  |
-| ows.internalPort | int | `8000` |  |
-| ows.livenessProbe | object | `{}` |  |
-| ows.maxSurge | string | `"25%"` |  |
-| ows.maxUnavailable | string | `"25%"` |  |
-| ows.readinessProbe | object | `{}` |  |
-| ows.resources.limits.cpu | string | `"1"` |  |
-| ows.resources.limits.memory | string | `"2048Mi"` |  |
-| ows.securityContext | object | `{}` |  |
-| ows.startupProbe | object | `{}` |  |
-| owsConfig.image.cfg_folder | string | `"/code/integration_tests/cfg"` |  |
-| owsConfig.image.pullPolicy | string | `"Always"` |  |
-| owsConfig.image.registry | string | `"ghcr.io"` |  |
-| owsConfig.image.repository | string | `"opendatacube/ows"` |  |
-| owsConfig.image.tag | string | `""` |  |
-| owsConfig.ows_cfg | string | `"cfg.ows_test_cfg.ows_cfg"` |  |
-| owsConfig.path | string | `"/env/config"` |  |
-| owsConfig.securityContext | object | `{}` |  |
-| profiling.enabled | bool | `false` |  |
-| profiling.path | string | `"/opt/profiling/"` |  |
-| prometheus.enabled | bool | `false` |  |
-| prometheus.path | string | `"/opt/prometheus/"` |  |
-| pyspy.image | object | `{}` |  |
-| pyspy.resources.limits.cpu | string | `"0.125"` |  |
-| pyspy.resources.limits.memory | string | `"512Mi"` |  |
-| service.type | string | `"NodePort"` |  |
-| serviceAccount | object | `{}` | See configuration below @schema properties:   enabled:     title: enabled     type: boolean     description: Whether to create and use a Service Account   name:     title: name     type: string   annotations:     title: annotations     type: object @schema |
-| tolerations | object | `{}` |  |
+- https://github.com/opendatacube/datacube-ows
+- https://github.com/opendatacube/datacube-charts
+
+## Changelog
+
+See the [Changelog](https://opendatacube.github.io/datacube-charts/changelog/?owner=opendatacube&repo=datacube-charts&chart=datacube-ows).
+
+## Upgrading
+
+A major chart version change (like v1.2.3 -> v2.0.0) indicates that there is an incompatible breaking change needing manual actions.
+
+## Configuration
 
 ## Service Account configuration
+
 To configure for AWS IAM Roles for Service Accounts you need to specify an annotation for the service account creation (`enabled: True`) or supply an existing service account (`enabled: False`).
 
 In the example below replace the two variables `${...}` with your clusters values.

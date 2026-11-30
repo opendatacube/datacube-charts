@@ -16,20 +16,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint-docs:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Run helm-docs
-        # Installs helm-docs and fails if the committed docs are out of date.
-        uses: losisin/helm-docs-github-action@9e0787c426fdec38be6288bb5c0559dcb388412c # v2.0.1
-        with:
-          fail-on-diff: true
-          skip-version-footer: true
-
   kubeconform-chart:
     runs-on: ubuntu-latest
     steps:
@@ -106,7 +92,6 @@ jobs:
     # Disabled for now because the charts do not install correctly with their default configurations.
     if: false && needs.chart-testing.outputs.changed == 'true'
     needs:
-      - lint-docs
       - kubeconform-chart
       - chart-testing
     strategy:

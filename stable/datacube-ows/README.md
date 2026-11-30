@@ -2,7 +2,7 @@
 
 Datacube Web Map Service
 
-Current chart version is `0.24.1`
+Current chart version is `0.25.0`
 
 Source code can be found [here](https://www.opendatacube.org/documentation)
 

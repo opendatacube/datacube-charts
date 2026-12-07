@@ -682,7 +682,7 @@
             })
             .map(line => {
                 // Remove chart name prefix like [prometheus-mongodb-exporter] or [chart-name]
-                const bulletMatch = line.match(/^(\s*)([*-])\s+\[([^\]]+)]\s+(.+)$/);
+                const bulletMatch = line.trim().match(/^(\s*)([*-])\s+\[([^\]]+)]\s+(.+)$/);
                 return bulletMatch ? `${bulletMatch[1]}${bulletMatch[2]} ${bulletMatch[4]}` : line;
             })
             .map(line => {

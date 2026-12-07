@@ -8,7 +8,7 @@ A Helm chart for Datacube Explorer
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | omad |  |  |
 | pjonsson |  |  |

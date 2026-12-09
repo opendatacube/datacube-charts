@@ -19,7 +19,8 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
     permissions:
-      contents: write
+      contents: write # Push the package + index.yml to the `gh-pages` branch
+      packages: write # Push helm charts to GHCR
 
     runs-on: ubuntu-latest
     steps:
@@ -36,12 +37,20 @@ jobs:
           git config user.name "$GITHUB_ACTOR"
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
 
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
         with:
           # Chart sources live in stable/, not the action's default charts/.
           charts_dir: stable
           skip_existing: true
+          oci_registry_url: oci://ghcr.io/${{ github.repository_owner }}/charts
         env:
           CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Keep updating the historical index location on gh-pages.

@@ -2,3 +2,17 @@ repositoryID: 0360391b-8e19-4514-92fb-6e12b298d34a
 owners: # (optional, used to claim repository ownership)
   - name: omad
     email: damien@omad.net
+
+# De-list old charts that are no longer relevant
+ignore:
+  - name: datacube
+  - name: datacube-dashboard
+  - name: datacube-dask
+  - name: datacube-data
+  - name: datacube-dev-env
+  - name: datacube-index
+  - name: datacube-processing
+  - name: datacube-wps
+  - name: datacube-wps
+  - name: datakubemanager
+  - name: restcube

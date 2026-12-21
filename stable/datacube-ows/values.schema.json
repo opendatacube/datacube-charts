@@ -31,7 +31,6 @@
           "type": "string"
         },
         "existingSecret": {
-          "default": "",
           "description": "Name of an existing Secret holding `postgres-username` / `postgres-password`.",
           "required": [],
           "title": "existingSecret",
@@ -139,33 +138,6 @@
         "dockerArgs": {
           "items": {
             "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
-              {
-                "type": "string"
-              },
               {
                 "type": "string"
               }
@@ -379,7 +351,6 @@
           "type": "string"
         },
         "securityContext": {
-          "additionalProperties": false,
           "description": "securityContext -- Container level security context",
           "required": [],
           "title": "securityContext",
@@ -501,7 +472,6 @@
       "type": "object"
     },
     "serviceAccount": {
-      "additionalProperties": false,
       "description": "serviceAccount -- See configuration below",
       "properties": {
         "annotations": {
